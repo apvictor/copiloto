@@ -1,0 +1,50 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Teacher {
+  id        String   @id @default(cuid())
+  name      String
+  email     String   @unique
+  password  String
+  subject   String   // Matéria que o professor leciona
+  school    String?  // Escola onde trabalha (opcional)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  lessons   Lesson[]
+
+  @@index([email])
+  @@map("teachers")
+}
+
+model Lesson {
+  id            String   @id @default(cuid())
+  userId        String   @default("anonymous")
+  teacherId     String?
+  teacher       Teacher? @relation(fields: [teacherId], references: [id])
+  name          String
+  turma         String
+  serie         String
+  disciplina    String
+  assunto       String
+  iaModel       String
+  tipoConteudo  String
+  observacoes   String?
+  content       String
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId])
+  @@index([teacherId])
+  @@index([createdAt])
+  @@index([disciplina])
+  @@map("lessons")
+}
