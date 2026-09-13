@@ -1,0 +1,31 @@
+<!--
+  Cole os elementos abaixo dentro da tag <application> de
+  android/app/src/main/AndroidManifest.xml (gerado por `flutter create .`).
+  Não é preciso nenhum <uses-permission> extra: acesso a notificações não é
+  uma permissão comum, o usuário concede manualmente em
+  Configurações > Apps > Acesso especial > Acesso a notificações
+  (o app leva o usuário até lá pelo botão "Abrir" na tela de Apps monitorados).
+-->
+
+<!-- Serviço que escuta notificações dos apps monitorados. -->
+<service
+    android:name=".BudgetNotificationListenerService"
+    android:label="Orçamento Diário"
+    android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.service.notification.NotificationListenerService" />
+    </intent-filter>
+</service>
+
+<!-- Widget de tela inicial com o orçamento do dia. -->
+<receiver
+    android:name=".BudgetWidgetProvider"
+    android:exported="true">
+    <intent-filter>
+        <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+    </intent-filter>
+    <meta-data
+        android:name="android.appwidget.provider"
+        android:resource="@xml/budget_widget_info" />
+</receiver>

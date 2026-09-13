@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Copie o(s) <string> abaixo para dentro de android/app/src/main/res/values/strings.xml
+  (crie o arquivo se ainda não existir).
+-->
+<resources>
+    <string name="budget_widget_description">Mostra quanto você ainda pode gastar hoje</string>
+</resources>
